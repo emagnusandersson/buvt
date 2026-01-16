@@ -25,6 +25,7 @@ gThis.toNBP=function(p){
 
 gThis.extend=Object.assign;
 gThis.copySome=function(a,b,Str){for(var i=0;i<Str.length;i++) { var name=Str[i]; a[name]=b[name]; } return a; }
+gThis.copySomeRename=function(a,b,StrA,StrB){for(var i=0;i<StrA.length;i++) { a[StrA[i]]=b[StrB[i]]; } return a; }
 gThis.object_values=function(obj){ // Could be replaced by Object.values(obj) Right?
   var arr=[];      for(var name in obj) arr.push(obj[name]);
   return arr;
@@ -43,6 +44,7 @@ gThis.copyDeepB=function(o, isdeep=true){
           n[k]= isdeep? copyDeepB(o[k], isdeep) : o[k];
   return n;
 }
+gThis.copyShallow=function(a) { return Object.assign({},a);};
 
 gThis.isEmpty=function(v){ 
   if(typeof v=='undefined') return true;
@@ -244,6 +246,19 @@ Number.prototype.myPad0 = function(){ return this.toString().padStart(...argumen
 Number.prototype.myPadStart = function(){ return this.toString().padStart(...arguments); }
 BigInt.prototype.myPadStart = function(){ return this.toString().padStart(...arguments); }
 
+
+//
+// Boolean
+//
+
+gThis.castToBoolean=function(v){
+  if(typeof v=="string") {
+    if(v.toLowerCase=='false') return false;
+    else return true;
+  }
+  return Boolean(v); // Handles at least: boolean, undefined, number, bigint, object, (null)
+}
+
 /////////////////////////////////////////////////////////////////////
 
 
@@ -266,12 +281,12 @@ if(typeof(Number.prototype.toRad) === "undefined"){  Number.prototype.toRad = fu
 Math.log2=function(val) {  return Math.log(val) / Math.LN2; }
 Math.log10=function(val) {  return Math.log(val) / Math.LN10; }
 
-gThis.bound=function(value, opt_min=null, opt_max=null){
-  if(opt_min != null) value = Math.max(value, opt_min);
-  if(opt_max != null) value = Math.min(value, opt_max);
-  return value;
+gThis.clamp=function(x, xMin=null, xMax=null){
+  if(xMin != null) x = Math.max(x, xMin);
+  if(xMax != null) x = Math.min(x, xMax);
+  return x;
 }
-gThis.boundPos=function(value){ value=bound(value,0); return value; }
+gThis.clampPositive=function(x){ x=clamp(x,0); return x; }
 gThis.closest2Val=function(v, val){
   var bestFit=Number.MAX_VALUE, curFit, len=v.length, best_i;
   for(var i=0;i<len;i++){

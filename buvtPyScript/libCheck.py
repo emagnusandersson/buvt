@@ -26,9 +26,9 @@ def formatF_Check_Missing_Range(iStart, n, strMissing, strName):
 
 
 
-# N files could be categorized as renameable after matching size and time (N OTM, N MTO, N MTM) (See list in duplicateInitial.txt)
+# N files could be categorized as renameable after matching size and time (N 1TM, N MT1, N MTM) (See list in duplicateInitial.txt)
 # After looking at renamed folders (N), a further N files can be categorized as renameable. (See list in renameAdditional.txt)
-#   So a final N renameables after matching size and time and folder belonging (N OTM, N MTO, N MTM) (See list in duplicateFinal.txt)
+#   So a final N renameables after matching size and time and folder belonging (N 1TM, N MT1, N MTM) (See list in duplicateFinal.txt)
 
 
 # FMT_Check_Missing_In_Folder=   "In %s (spanning %d rows (%d-%d)), %d file(s) are missing.\n"
@@ -96,6 +96,9 @@ def check(**args):
   #if(err): myConsole.error(err["strTrace"]); return
 
   lenDb=len(arrDb)
+  myConsole.print(f'db contains {lenDb} entries (rows)...')
+  myConsole.makeSpaceNSave()
+
   leafFileDbOld= os.path.basename(fsDb)
 
 
@@ -196,7 +199,7 @@ def check(**args):
             tDiffNs=intTimeNew-intTimeOld; tDiff=tDiffNs/1e9; tDiffHuman, charUnit=getSuitableTimeUnit(tDiff)
             #strTmp = (ANSI_FONT_BOLD+"tDiff"+ANSI_FONT_CLEAR+" (file-db): %i%c") %(tDiffHuman, charUnit);
             strTmp='behind' if(tDiffNs>0) else 'ahead'
-            strTmp = f'mtime: db is {str(math.floor(abs(tDiffHuman)))}{charUnit} {strTmp}';
+            strTmp = f'mtime: db entry is {str(math.floor(abs(tDiffHuman)))}{charUnit} {strTmp}';
             StrTmp.append(strTmp)
           
           StrTmp.append(strLabB)
@@ -236,7 +239,8 @@ def check(**args):
   myConsole.printNL(("Time: %d:%02d:%02d, Done ("+strSum+")") %(nHour,nMin,nSec, lenDb-iStart, lenDb, nNotFound, nMisMatchTimeSize, nMisMatchHash, nOK))
   if(nMisMatchTimeSize):
     #strLab=ANSI_FONT_BOLD+"META (SIZE/MTIME) MISMATCHES!!!"+ANSI_FONT_CLEAR+" (on "+str(nMisMatchTimeSize)+" files) This happens when the db-file hasn't been SYNC-ed before checking"
-    strLab=str(nMisMatchTimeSize)+" cases where meta-data (size/mtime) mismatches. This happens when the db hasn't been SYNC-ed before checking."
+    #strLab=str(nMisMatchTimeSize)+" cases where meta-data (size/mtime) mismatches. This happens when the db hasn't been SYNC-ed before checking."
+    strLab=f"{str(nMisMatchTimeSize)} case{pluralS(nMisMatchTimeSize)} where meta-data (size/mtime) mismatches. This happens when the db hasn't been SYNC-ed before checking."
     myConsole.printNL(strLab)
 
 

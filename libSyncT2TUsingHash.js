@@ -14,7 +14,7 @@ class CategoryDelete{
 
     var arrEntry=[]
     for(var key in RelationHash){
-      var objRel=RelationHash[key], {nDelete, nDeleteAll, nDeleteSome, arrA, arrB}=objRel, lA=arrA.length, lB=arrB.length
+      var objRel=RelationHash[key], {nDelete, arrA, arrB}=objRel, lA=arrA.length, lB=arrB.length; //, nDeleteAll, nDeleteSome
       if(nDelete) {
         for(var i=lA;i<lB;i++) { var row=arrB[i]; 
           if('strCat' in row) {debugger; return [Error("strCat already set")]}
@@ -31,10 +31,10 @@ class CategoryDelete{
     //var strHov=lStr?StrHov.join('\n'):undefined;
     return [Str, {strHov, nFile}]; 
   }
-  getFiOfDeleted(){ 
-    var {Str}=this; 
-    return Str; 
-  }
+  // getFiOfDeleted(){ 
+  //   var {Str}=this; 
+  //   return Str; 
+  // }
   async delete(){
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir, arrEntry}=this
     var StrTmp=arrEntry.map(row=>fsTargetDataDir+charF+row.strName)
@@ -68,13 +68,13 @@ var CopyOnProt={
 }
 var CopyToTarget={ // For dealing with all files that needs to be copied TO the target (such as via a slow network)
   factory(arg){
-    var that={}
+    var thisOut={}
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(that, arg, ["strHostTarget"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(that, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    //copySome(thisOut, arg, ["strHostTarget"]); //"fsTargetDataDir", , "charFilterMethod"
+    extend(thisOut, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //leafFilterFirst
 
-    var Fac=this, Key=Object.keys(Fac); Key=AMinusB(Key, ['factory']); copySome(that, Fac, Key)
-    var Fac=CopyProt, Key=Object.keys(Fac); Key=AMinusB(Key, []); copySome(that, Fac, Key)
+    var container=this, Key=Object.keys(container); Key=AMinusB(Key, ['factory']); copySome(thisOut, container, Key)
+    var container=CopyProt, Key=Object.keys(container); Key=AMinusB(Key, []); copySome(thisOut, container, Key)
 
     var arrEntry=[]
     for(var key in RelationHash){
@@ -86,8 +86,8 @@ var CopyToTarget={ // For dealing with all files that needs to be copied TO the 
     }
     arrEntry.sort(funIncStrName)
     var Str=arrEntry.map(row=>row.strName)
-    extend(that, {arrEntry, Str})
-    return that;
+    extend(thisOut, {arrEntry, Str})
+    return thisOut;
   },
   createFeedback(){ 
     var {Str}=this, nFile=Str.length; 
@@ -132,14 +132,14 @@ var CopyToTarget={ // For dealing with all files that needs to be copied TO the 
 
 var CopyOnTarget2={
   factory(arg){
-    var that={}
+    var thisOut={}
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(that, arg, ["strHostTarget"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(that, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    //copySome(thisOut, arg, ["strHostTarget"]); //"fsTargetDataDir", , "charFilterMethod"
+    extend(thisOut, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //leafFilterFirst
 
-    var Fac=this, Key=Object.keys(Fac); Key=AMinusB(Key, ['factory']); copySome(that, Fac, Key)
-    var Fac=CopyProt, Key=Object.keys(Fac); Key=AMinusB(Key, []); copySome(that, Fac, Key)
-    var Fac=CopyOnProt, Key=Object.keys(Fac); Key=AMinusB(Key, []); copySome(that, Fac, Key)
+    var container=this, Key=Object.keys(container); Key=AMinusB(Key, ['factory']); copySome(thisOut, container, Key)
+    var container=CopyProt, Key=Object.keys(container); Key=AMinusB(Key, []); copySome(thisOut, container, Key)
+    var container=CopyOnProt, Key=Object.keys(container); Key=AMinusB(Key, []); copySome(thisOut, container, Key)
 
     var Str=[], arrPairCopy=[], nS=0
     for(var key in RelationHash){
@@ -156,8 +156,8 @@ var CopyOnTarget2={
         }
       }
     }
-    extend(that, {arrPairCopy, Str, nS, nT:arrPairCopy.length})
-    return that;
+    extend(thisOut, {arrPairCopy, Str, nS, nT:arrPairCopy.length})
+    return thisOut;
   },
   async copy(){
     var {fsSourceDir, strHostTarget, fsTargetDataDir, arrPairCopy}=this
@@ -174,14 +174,14 @@ var CopyOnTarget2={
 }
 var CopyOnTarget1={
   factory(arg){
-    var that={}
+    var thisOut={}
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(that, arg, ["strHostTarget"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(that, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    //copySome(thisOut, arg, ["strHostTarget"]); //"fsTargetDataDir", , "charFilterMethod"
+    extend(thisOut, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //leafFilterFirst
 
-    var Fac=this, Key=Object.keys(Fac); Key=AMinusB(Key, ['factory']); copySome(that, Fac, Key)
-    var Fac=CopyProt, Key=Object.keys(Fac); Key=AMinusB(Key, []); copySome(that, Fac, Key)
-    var Fac=CopyOnProt, Key=Object.keys(Fac); Key=AMinusB(Key, []); copySome(that, Fac, Key)
+    var container=this, Key=Object.keys(container); Key=AMinusB(Key, ['factory']); copySome(thisOut, container, Key)
+    var container=CopyProt, Key=Object.keys(container); Key=AMinusB(Key, []); copySome(thisOut, container, Key)
+    var container=CopyOnProt, Key=Object.keys(container); Key=AMinusB(Key, []); copySome(thisOut, container, Key)
 
     var Str=[], FsNew=[], FsTmp=[], arrPairCopy=[], nS=0, arrPairFinal=[]
     for(var key in RelationHash){
@@ -202,8 +202,8 @@ var CopyOnTarget1={
         }
       }
     }
-    extend(that, {Str, FsNew, FsTmp, arrPairCopy, nS, nT:arrPairCopy.length, arrPairFinal}); 
-    return that;
+    extend(thisOut, {Str, FsNew, FsTmp, arrPairCopy, nS, nT:arrPairCopy.length, arrPairFinal}); 
+    return thisOut;
   },
   async copyToTemp(){
     var {fsSourceDir, strHostTarget, fsTargetDataDir, arrPairCopy, arrPairFinal}=this
@@ -230,10 +230,27 @@ var CopyOnTarget1={
 
 
 class MoveOnTargetProt{
-  constructor(arg, boWhenMTimeIsMatching){
+  constructor(arg, strCat){
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(this, arg, ["RelationHash"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir});
+    var arrRename=[], FsOld=[], FsNew=[], FsTmp=[]; //, FiNew=[]
+    for(var key in RelationHash){
+      var objRel=RelationHash[key], {arrA, arrB, nExactName, lShortest}=objRel, lA=arrA.length, lB=arrB.length;
+      for(var i=nExactName;i<lShortest;i++) {
+        var rowN=arrA[i], rowO=arrB[i],  {strName:strNameNew, id:idRef}=rowN, strNameOld=rowO.strName;
+        var boEqTime=rowO.mtime_ns64==rowN.mtime_ns64;
+        if(strCat=='moveOnTarget') var boInCat=boEqTime; else var boInCat=!boEqTime;
+        if(boInCat) {
+          if('strCat' in rowN || 'strCat' in rowO) {debugger; return [Error("strCat already set")]}
+          extend(rowN, {strCat, strNameOld, id:rowO.id, idRef});
+          extend(rowO, {strCat, strNameNew, mtime_ns64New:rowN.mtime_ns64})
+          arrRename.push({rowN, rowO})
+          var fsOld=fsTargetDataDir+charF+strNameOld, fsNew=fsTargetDataDir+charF+strNameNew, fsTmp=fsNew+'_'+myUUID();
+          FsOld.push(fsOld); FsNew.push(fsNew); FsTmp.push(fsTmp); //FiNew.push(strNameNew)
+        }
+      }
+    }
+    extend(this, {arrRename, FsOld, FsNew, FsTmp}); //, FiNew
   }
   async renameToTemp(){
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir, arrRename, FsOld, FsNew, FsTmp}=this
@@ -256,28 +273,7 @@ class MoveOnTargetProt{
 }
 
 class MoveOnTarget extends MoveOnTargetProt{
-  constructor(arg){
-    super(arg)
-    var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(this, arg, ["RelationHash"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
-    var arrRename=[], FsOld=[], FsNew=[], FsTmp=[]; //, FiNew=[]
-    for(var key in RelationHash){
-      var objRel=RelationHash[key], {arrA, arrB, nExactName, lShortest}=objRel, lA=arrA.length, lB=arrB.length;
-      for(var i=nExactName;i<lShortest;i++) {
-        var rowN=arrA[i], rowO=arrB[i],  {strName:strNameNew, id:idRef}=rowN, strNameOld=rowO.strName; 
-        if(rowO.mtime_ns64==rowN.mtime_ns64) {
-          if('strCat' in rowN || 'strCat' in rowO) {debugger; return [Error("strCat already set")]}
-          extend(rowN, {strCat:'moveOnTarget', strNameOld, id:rowO.id, idRef});
-          extend(rowO, {strCat:'moveOnTarget', strNameNew})
-          arrRename.push({rowN, rowO})
-          var fsOld=fsTargetDataDir+charF+strNameOld, fsNew=fsTargetDataDir+charF+strNameNew, fsTmp=fsNew+'_'+myUUID();
-          FsOld.push(fsOld); FsNew.push(fsNew); FsTmp.push(fsTmp); //FiNew.push(strNameNew)
-        }
-      }
-    }
-    extend(this, {arrRename, FsOld, FsNew, FsTmp}); //, FiNew
-  }
+  constructor(arg){ super(arg, 'moveOnTarget'); }
   createFeedback(){
     var {arrRename}=this, nFile=arrRename.length, Str=Array(2*nFile);
     for(var k in arrRename){
@@ -291,28 +287,7 @@ class MoveOnTarget extends MoveOnTargetProt{
 }
 
 class MoveOnTargetNSetMTime extends MoveOnTargetProt{
-  constructor(arg){
-    super(arg)
-    var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(this, arg, ["RelationHash"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
-    var arrRename=[], FsOld=[], FsNew=[], FsTmp=[]; //, FiNew=[]
-    for(var key in RelationHash){
-      var objRel=RelationHash[key], {arrA, arrB, nExactName, lShortest}=objRel, lA=arrA.length, lB=arrB.length;
-      for(var i=nExactName;i<lShortest;i++) {
-        var rowN=arrA[i], rowO=arrB[i],  {strName:strNameNew, id:idRef}=rowN, strNameOld=rowO.strName;
-        if(rowO.mtime_ns64!=rowN.mtime_ns64) {
-          if('strCat' in rowN || 'strCat' in rowO) {debugger; return [Error("strCat already set")]}
-          extend(rowN, {strCat:'moveOnTargetNSetMTime', strNameOld, id:rowO.id, idRef});
-          extend(rowO, {strCat:'moveOnTargetNSetMTime', strNameNew, mtime_ns64New:rowN.mtime_ns64})
-          arrRename.push({rowN, rowO})
-          var fsOld=fsTargetDataDir+charF+strNameOld, fsNew=fsTargetDataDir+charF+strNameNew, fsTmp=fsNew+'_'+myUUID();
-          FsOld.push(fsOld); FsNew.push(fsNew); FsTmp.push(fsTmp); //FiNew.push(strNameNew)
-        }
-      }
-    }
-    extend(this, {arrRename, FsOld, FsNew, FsTmp}); //, FiNew
-  }
+  constructor(arg){ super(arg, 'moveOnTargetNSetMTime'); }
   createFeedback(){
     var {arrRename}=this, nFile=arrRename.length, Str=Array(2*nFile)
     for(var k in arrRename){
@@ -334,8 +309,8 @@ class MoveOnTargetNSetMTime extends MoveOnTargetProt{
 class CategorySetMTime{
   constructor(arg){
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(this, arg, ["RelationHash"]); //"fiSourceDir", "fsTargetDataDir", "fiTargetDbDir", , "charFilterMethod"
-    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    //copySome(this, arg, ["RelationHash"]); //"fsTargetDataDir", , "charFilterMethod"
+    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //leafFilterFirst
 
     var arrMTimeDiff=[]
     for(var key in RelationHash){
@@ -370,8 +345,8 @@ class CategorySetMTime{
 class CategoryUntouched{
   constructor(arg){
     var {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}=arg;
-    //copySome(this, arg, ["RelationHash"]); //"fiSourceDir", "fiTargetDbDir", "fsTargetDataDir",  , "charFilterMethod"
-    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //charTRes, leafFilter, leafFilterFirst
+    //copySome(this, arg, ["RelationHash"]); //"fsTargetDataDir",  , "charFilterMethod"
+    extend(this, {RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}); //leafFilterFirst
     var arrUntouched=[]
     for(var key in RelationHash){
       var objRel=RelationHash[key], {arrA, arrB, nExactName, nExactNameNMTime}=objRel, lA=arrA.length, lB=arrB.length;
@@ -401,14 +376,12 @@ class CategoryUntouched{
 
 class SyncT2TUsingHash{
   constructor(arg){
-    var {charTRes, leafFilter, leafFilterFirst, fsTargetDbDir, flTargetDataDir}=arg
-    copySome(this, arg, ["fsSourceDir", "strHostTarget", "charFilterMethod", "boAllowLinks", "boAllowCaseCollision", "strTargetCharSet"]);
-    var fsTargetDataDir=fsTargetDbDir; if(flTargetDataDir) fsTargetDataDir=fsTargetDbDir+charF+flTargetDataDir
-    extend(this, {charTRes, leafFilter, leafFilterFirst, fsTargetDbDir, flTargetDataDir, fsTargetDataDir})
+    copySome(this, arg, ["objOptSource", "objOptTarget", "leafFilterFirst", "fsSourceDir", "strHostTarget", "fsTargetDbDir", "flTargetDataDir", "fleTargetDataDir", "fsTargetDataDir"]);
   }
   
-  async compare(){
-    var {charTRes, leafFilter, leafFilterFirst, fsSourceDir, strHostTarget, fsTargetDbDir, flTargetDataDir, fsTargetDataDir, charFilterMethod, boAllowLinks, boAllowCaseCollision, strTargetCharSet}=this
+  async comparePre(){
+    var {objOptSource, objOptTarget, leafFilterFirst, fsSourceDir, strHostTarget, fsTargetDbDir, flTargetDataDir, fleTargetDataDir, fsTargetDataDir}=this;
+    //var {boAllowsLinks, boAllowsCaseCollision, strCharSet}=objOptTarget
  
       // Quick return if target doesn't exists. (It would have been detected when parsing, but this way one doesn't have to wait.)
     var [err, boExist]=await fileExist(fsTargetDataDir, strHostTarget); if(err) {debugger; return [err]; }
@@ -422,23 +395,29 @@ class SyncT2TUsingHash{
     
     //var fleData=calcFleChild(fsTargetDbDir, fsTargetDataDir); extend(this, {fleData})
 
+    var {charTRes:charTResS}=objOptSource, {charTRes:charTResT}=objOptTarget
+    var charTResCommon=IntTDiv[charTResS]>IntTDiv[charTResT]?charTResS:charTResT
 
       // Parsing source tree
     var treeParser=new TreeParser()
     setMess(`Parsing source tree`, null, true)
-    var arg={charTRes, leafFilter, leafFilterFirst, fsDir:fsSourceDir, charFilterMethod}
+
+    var arg=copySome({leafFilterFirst}, objOptSource, ['charTRes', 'strHost', 'charFilterMethod', 'leafFilter', 'fsDir']);
     var [err, arrSourcef, arrSourceF] =await treeParser.parseTree(arg); if(err) {debugger; return [err];}
-    removeLeafFileFromArrTreef(arrSourcef, settings.leafDb); // Note this does not remove the .bak.txt files
-    removeLeafFileFromArrTreef(arrSourcef, settings.leafDbB)
+    removeFileFromArrTree(arrSourcef, settings.leafDb);
+    removeFileFromArrTree(arrSourcef, RegExp('buvtDb\\.bak[0-9]*\\.txt'))
     var tStop=unixNow();   //myConsole.log(`Source parsed, elapsed time ${(tStop-tStart)}ms`)
     //arrSourcef.sort(funIncId)
 
       // Parsing target tree
     setMess(`Parsing target tree`, null, true);  
-    var arg={charTRes, leafFilter, leafFilterFirst, strHost:strHostTarget, fsDir:fsTargetDataDir, charFilterMethod}
+    //var arg=copySome({leafFilterFirst}, objOptTarget, ['charTRes', 'strHost', 'charFilterMethod', 'leafFilter']);
+    var arg=copySome({leafFilterFirst:"", leafFilter:""}, objOptTarget, ['charTRes', 'strHost', 'charFilterMethod']);
+      // I guess one could have used the same leafFilterFirst as when the tree was synced to db. (that would be objOptTarget.leafFilter)
+    copySomeRename(arg, objOptTarget, ['fsDir'], ['fsDataDir']);
     var [err, arrTargetf, arrTargetF] =await treeParser.parseTree(arg); if(err) {debugger; return [err];}
-    //removeLeafFileFromArrTreef(arrTargetf, settings.leafDb); // Note! this arrTargetf is not used (so this line could be deleted)
-    //removeLeafFileFromArrTreef(arrTargetf, settings.leafDbB)
+    removeFileFromArrTree(arrTargetf, settings.leafDb);
+    removeFileFromArrTree(arrTargetf, RegExp('buvtDb\\.bak[0-9]*\\.txt'))
     //arrTargetf.sort(funIncId)
 
     arrSourceF.sort(funIncStrName);   arrTargetF.sort(funIncStrName)
@@ -454,7 +433,7 @@ class SyncT2TUsingHash{
     var [err, strData]=await readStrFileWHost(fsSourceDir+charF+settings.leafDb); if(err) return [err]
     setMess(`Parsing source db`, null, true); 
     var [err, arrDbS]=parseDb(strData); if(err) {debugger; return [err];}
-    funSetMTimeArr(arrDbS, charTRes);
+    funSetMTimeArr(arrDbS, charTResCommon);
     arrDbS.sort(funIncStrName);   
 
       // Parsing target db
@@ -462,10 +441,10 @@ class SyncT2TUsingHash{
     var [err, strData]=await readStrFileWHost(fsTargetDbDir+charF+settings.leafDb, strHostTarget); if(err) return [err]
     setMess(`Parsing target db`, null, true);  
     var [err, arrDbT]=parseDb(strData); if(err) {debugger; return [err];}
-    funSetMTimeArr(arrDbT, charTRes);
+    funSetMTimeArr(arrDbT, charTResCommon);
     arrDbT.sort(funIncStrName)
 
-    var fleTargetDataDir=flTargetDataDir.length?flTargetDataDir+charF:""
+    //var fleTargetDataDir=flTargetDataDir.length?flTargetDataDir+charF:""
     var [arrDbTRelevant, arrDbTNonRelevant]=ArrDb.selectFrArrDbOld(arrDbT, fleTargetDataDir)
     // var fleTargetDataDir=flTargetDataDir+charF
     // //var [arrDbRelevant, arrDbNonRelevant]=selectFrArrDb(arrDbT, fleTargetDataDir);
@@ -478,20 +457,36 @@ class SyncT2TUsingHash{
 
 
 
-      // Make sure the databases covers all files 
+      //  divDbCoverageTest
     var [err, arrSourcefM, arrDbSM, arrSourcefRem, arrDbSRem]=extractMatching(arrSourcef, arrDbS, ['strName'])
-    if(arrSourcefRem.length>0) {debugger; return [Error("The source db doesn't cover all files, make sure to sync the db first.")];}
+    var StrTmp=format1x1D(arrSourcefRem, ['strType', 'size', 'mtime_ns64', 'strName']);
+    var strShortListS=formatTitleStr(StrTmp);
+    var myResultWriter=new MyWriterSingle(gThis.PathSingleS.notInDb, StrTmp);
+    var [err]=await myResultWriter.writeToFile();  if(err) {debugger; return [err];}
+    //if(arrSourcefRem.length>0) {debugger; return [Error("The source db doesn't cover all files, make sure to sync the db first.")];}
+
     var [err, arrTargetfM, arrDbTM, arrTargetfRem, arrDbTRem]=extractMatching(arrTargetf, arrDbT, ['strName'])
-    if(arrTargetfRem.length>0) {debugger; return [Error("The target db doesn't cover all files, make sure to sync the db first.")];}
+    var StrTmp=format1x1D(arrTargetfRem, ['strType', 'size', 'mtime_ns64', 'strName']);
+    var strShortListT=formatTitleStr(StrTmp);
+    var myResultWriter=new MyWriterSingle(gThis.PathSingleT.notInDb, StrTmp);
+    var [err]=await myResultWriter.writeToFile();  if(err) {debugger; return [err];}
+
+    var boOK=arrSourcefRem.length==0 && arrTargetfRem.length==0
+    var objCoverage={boOK, arrSourcefRem, arrTargetfRem, strShortListS, strShortListT}
+    var objOut={objCoverage}
+    if(!boOK) {
+      //debugger; return [Error(`The target db doesn't cover all files, make sure to sync the db first.`)];
+      return [null, objOut]
+    }
 
     var ObjFeedback=this.ObjFeedback={}
 
 
-    var myResultWriter=new MyWriter(PathT2T)
+    var myResultWriter=new MyWriter(PathT2TPre);
 
       // Links
     var arrLink=[]
-    if(!boAllowLinks){
+    if(!objOptTarget.boAllowsLinks){
       arrDbSM=arrDbSM.filter(entry=>{ var boLink=entry.strType=='l';  if(boLink) arrLink.push(entry);   return !boLink;   })
     }
     var Str=myResultWriter.Str.link=arrLink.map(row=>row.strName)
@@ -500,7 +495,7 @@ class SyncT2TUsingHash{
 
       // CaseCollisions
     var BundMult={}, nMultf=0
-    if(!boAllowCaseCollision){
+    if(!objOptTarget.boAllowsCaseCollision){
       var Bundf=bundleOnProperty(arrDbSM, r=>r.strName.toLowerCase())
       var [BundMult, nMultf, arrSingle]=extractBundlesWMultiples(Bundf),  nMultPatf=Object.keys(BundMult).length;
       arrDbSM=arrSingle;
@@ -520,7 +515,7 @@ class SyncT2TUsingHash{
     var RegReservedChar={ms:/["\*\/:<>\?\\\|]/, ext4:``}
     var RegReservedCharWOFwdSlash={ms:/["\*:<>\?\\\|]/, ext4:``}
     var arrReservedChar=[], arrReservedCharF=[];
-    if(strTargetCharSet=='ms'){
+    if(objOptTarget.strCharSet=='ms'){
       var reg=RegReservedCharWOFwdSlash.ms
       //var arrDbSM=arrDbSM.filter(r=>{var leaf=basename(r.strName), boRes=reg.test(leaf); if(boRes) arrReservedChar.push(r); return !boRes})
       var arrDbSM=arrDbSM.filter(r=>{var boRes=reg.test(r.strName); if(boRes) arrReservedChar.push(r); return !boRes})
@@ -530,21 +525,29 @@ class SyncT2TUsingHash{
     var strHov=formatTitleStr(Str), lStr=Str.length
     ObjFeedback.objReservedChar={strHov, nFile:lStr}; 
 
+    var [err]=await myResultWriter.writeToFile();  if(err) {debugger; return [err];}
     //extend(this, {arrReservedChar, arrReservedCharF})
+    extend(this, {arrDbSM, arrDbTM});
+    return [null, objOut]
+  }
 
-
-    var arrSource=arrDbSM, arrTarget=arrDbTM
+  async compareByHash(){
+    var {arrDbSM, arrDbTM, ObjFeedback}=this;
+    var {fsSourceDir, strHostTarget, fsTargetDataDir}=this;
+    var arrSource=arrDbSM, arrTarget=arrDbTM;
     extend(this, {arrSource, arrTarget})
+
+    var myResultWriter=new MyWriter(PathT2THash);
 
       // Categorize by Hash
     setMess(`Categorize by Hash`, null, true);  
-    arrSource.sort(funIncHash);   arrTarget.sort(funIncHash)
-    var funHash=row=>row.strHash
-    var RelationHash=categorizeByProp(arrSource, arrTarget, funHash)
+    //arrSource.sort(funIncHash);   arrTarget.sort(funIncHash)
+    var RelationHash=bundleOnProperty2(arrSource, arrTarget, 'strHash'); // row=>row.strHash
     rearrangeByBestNameMatchArr(RelationHash); // Note! this will add "nExactName" and "nExactNameNMTime" as a properties on each relation
-    var Mat1=new MatNxN()
-    Mat1.assignFromObjManyToMany(RelationHash);
-    extend(this, {Mat1})
+    // var catPrim1=new CatPrim()
+    // catPrim1.assignFromRel(RelationHash);
+    // extend(this, {catPrim1})
+    // formatMultiPots(myResultWriter, catPrim1, 1)
 
     var nExactTot=0
     for(var key in RelationHash){
@@ -553,15 +556,15 @@ class SyncT2TUsingHash{
       //var boDeleteAll=lA==0, nDeleteAll=boDeleteAll?lB:0 
       //var boDeleteSome=lA>0 && lB>lA, nDeleteSome=boDeleteSome?lB-lA:0 
       //var boCopyOn1=lB>0 && lA>lB, nCopyOn1=boCopyOn1?lA-lB:0
-      var nDelete=boundPos(lB-lA)
-      var nDeleteAll=lA==0?nDelete:0
-      var nDeleteSome=lA>0?nDelete:0
-      var nNewVersions=boundPos(lA-lB),  nCopyOn1=lB>0?nNewVersions:0
+      var nDelete=clampPositive(lB-lA)
+      //var nDeleteAll=lA==0?nDelete:0
+      //var nDeleteSome=lA>0?nDelete:0
+      var nNewVersions=clampPositive(lA-lB),  nCopyOn1=lB>0?nNewVersions:0
       var boCopyTo=lB==0, nCopyOn2=boCopyTo?lA-1:0
       var nRename=lShortest-nExactName
       if(nRename<0) {debugger; return [Error('nRename<0')];}
       nExactTot+=nExactName
-      extend(objPat, {nDelete, nDeleteAll, nDeleteSome, nCopyOn1, boCopyTo, nCopyOn2, lShortest, nRename})
+      extend(objPat, {nDelete, nCopyOn1, boCopyTo, nCopyOn2, lShortest, nRename}); //, nDeleteAll, nDeleteSome
     }
 
     var objArg={RelationHash, fsSourceDir, strHostTarget, fsTargetDataDir}
@@ -576,7 +579,6 @@ class SyncT2TUsingHash{
     
     var objCat=extend({}, {categoryDelete, copyOnTarget1, moveOnTarget, moveOnTargetNSetMTime, categorySetMTime, copyToTarget, copyOnTarget2, nExactTot})
     
-    formatMultiPots(myResultWriter, Mat1, 1)
 
     var Key=['categoryDelete', 'copyOnTarget1', 'moveOnTarget', 'moveOnTargetNSetMTime', 'categorySetMTime', 'copyToTarget', 'copyOnTarget2']
     var StrHov={}, objN={}
@@ -594,10 +596,12 @@ class SyncT2TUsingHash{
     }
     
     var boChanged=boAny
-    extend(this, {myResultWriter, boChanged}); //StrHov, objN
+    extend(this, {boChanged}); //StrHov, objN
+
+    var [err]=await myResultWriter.writeToFile();  if(err) {debugger; return [err];}
     
     extend(this, objCat)
-    return [null]
+    return [null, {}]
   }
 
   makeConfirmMess(){
@@ -618,16 +622,12 @@ CopyOnTarget: ${nT} file${pluralS(nT)}`
     return strMess
   }
 
-  async writeToFile(){
-    var {myResultWriter}=this
-    var [err]=await myResultWriter.writeToFile();  if(err) {debugger; return [err];}
-    return [null];
-  }
 
   async makeChanges(){
-    var {charTRes, leafFilter, leafFilterFirst, categoryDelete, copyOnTarget1, moveOnTarget, moveOnTargetNSetMTime, categorySetMTime, copyToTarget, copyOnTarget2, arrDbS, arrDbTNonRelevant, fsSourceDir, strHostTarget, fsTargetDbDir, flTargetDataDir, fsTargetDataDir, arrSource, charFilterMethod}=this;
+    var {objOptSource, objOptTarget, categoryDelete, copyOnTarget1, moveOnTarget, moveOnTargetNSetMTime, categorySetMTime, copyToTarget, copyOnTarget2, arrDbS, arrDbTNonRelevant, fsSourceDir, strHostTarget, fsTargetDbDir, flTargetDataDir, fsTargetDataDir, arrSource}=this;
     var [err]=await this.createFolders(); if(err) {debugger; return [err];}
   
+    myConsole.printNL(`categoryDelete.delete ...`)
     var [err]=await categoryDelete.delete(); if(err) {debugger; return [err];}
     myConsole.printNL(`copyOnTarget1.copyToTemp ...`)
     var [err]=await copyOnTarget1.copyToTemp(); if(err) {debugger; return [err];}
@@ -649,47 +649,23 @@ CopyOnTarget: ${nT} file${pluralS(nT)}`
     myConsole.printNL(`categorySetMTime.setMTime ...`)
     var [err]=await categorySetMTime.setMTime(); if(err) {debugger; return [err];}
 
+    myConsole.printNL(`deleteFolders ...`)
+    var [err]=await this.deleteFolders(); if(err) {debugger; return [err];}
+    
+
+    var [err]=await this.writeDbToTarget();  if(err) {debugger; return [err];}
+
     myConsole.printNL(`copyToTarget.copy ...`)
     var [err]=await copyToTarget.copy(); if(err) {debugger; return [err];}
 
-    //var [err]=await copyToTarget.renameToFinal(); if(err) {debugger; return [err];} // Renames to final name
     myConsole.printNL(`copyOnTarget2.copy ...`)
     var [err]=await copyOnTarget2.copy(); if(err) {debugger; return [err];}
 
-    myConsole.printNL(`deleteFolders ...`)
-    var [err]=await this.deleteFolders(); if(err) {debugger; return [err];}
-
     myConsole.printNL(`copyToTarget.getId ...`)
     var [err]=await copyToTarget.getId(); if(err) {debugger; return [err];}
-    // await copyOnTarget1.getId(); 
-    // await copyOnTarget2.getId(); 
 
-    // setMess(`Parsing target tree`, null, true)
-    // var treeParser=new TreeParser()
-    // var arg={charTRes, leafFilter, leafFilterFirst, strHost:strHostTarget, fsDir:fsTargetDataDir, charFilterMethod}
-    // var [err, arrTargetf, arrTargetF] =await treeParser.parseTree(arg); if(err) {debugger; return [err];}
-    // removeLeafFileFromArrTreef(arrTargetf, settings.leafDb)
-    // removeLeafFileFromArrTreef(arrTargetf, settings.leafDbB)
-    // var arrTarget=arrTargetf
 
-      // Categorize by strName
-    arrSource.sort(funIncStrName);
-    // arrTarget.sort(funIncStrName)
-
-    //   // Extract untouched files
-    // var [err, arrSourceUntouched, arrTargetUntouched, arrSourceTouched, arrTargetTouched]=extractMatching(arrSource, arrTarget, ['strName', 'sm']); if(err) return [err];
-    // if(arrSourceTouched.length || arrTargetTouched.length) {debugger; return [Error('arrSourceTouched.length || arrTargetTouched.length')];}
-    
-    // for(var i=0;i<arrSourceUntouched.length;i++){
-    //   var rS=arrSourceUntouched[i], rT=arrTargetUntouched[i]
-    //   rT.strHash=rS.strHash
-    // }
-    
-    // if(fleData.length>0){
-    //   for(var row of arrTargetUntouched) row.strName=fleData+row.strName
-    // }
-    // var arrDbTNew=arrTargetUntouched.concat(arrDbTNonRelevant)
-
+    /*
     if(flTargetDataDir){
       for(var row of arrSource) row.strName=flTargetDataDir+charF+row.strName
     }
@@ -699,9 +675,36 @@ CopyOnTarget: ${nT} file${pluralS(nT)}`
     var strData=formatDb(arrDbTNew)
     myConsole.printNL(`writeFileRemote ...`)
     var [err]=await writeFileRemote(fsTargetDbDir+charF+settings.leafDb, strData, strHostTarget); if(err) {debugger; return [err];}
+    */
     return [null]
   }
+  // async makeChanges(){}
+  // async makeChanges(){}
+  // async makeChanges(){}
   
+  async writeDbToTarget(){
+    var {objOptSource, objOptTarget, categoryDelete, copyOnTarget1, moveOnTarget, moveOnTargetNSetMTime, categorySetMTime, copyToTarget, copyOnTarget2, arrDbS, arrDbTNonRelevant, fsSourceDir, strHostTarget, fsTargetDbDir, flTargetDataDir, fsTargetDataDir, arrSource}=this;
+    
+    arrSource.sort(funIncStrName);
+
+    var arrSourceToWrite=Array(arrSource.length);
+    for(var i in arrSource) {
+      var row=arrSource[i], rowToWrite=extend({}, row);
+
+      if(flTargetDataDir){
+        rowToWrite.strName=flTargetDataDir+charF+rowToWrite.strName;
+      }
+      arrSourceToWrite[i]=rowToWrite;
+    }
+    var arrDbTNew=arrSourceToWrite.concat(arrDbTNonRelevant);
+
+    arrDbTNew.sort(funIncStrName)
+    var strData=formatDb(arrDbTNew)
+    myConsole.printNL(`writeFileRemote ...`)
+    var [err]=await writeFileRemote(fsTargetDbDir+charF+settings.leafDb, strData, strHostTarget); if(err) {debugger; return [err];}
+    
+    return [null]
+  }
   async createFolders(){
     var {arrCreateF, strHostTarget, fsTargetDataDir}=this;
     var StrTmp=arrCreateF.map(row=>fsTargetDataDir+charF+row.strName)

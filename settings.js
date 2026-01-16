@@ -29,7 +29,6 @@ KeyTRes.push('d'); IntTDiv['d']=BigInt(2e9);
 
 gThis.settings={
   leafDb:"buvtDb.txt", 
-  leafDbB:"buvtDbB.txt", 
   charTRes:'9'
 }
 gThis.LeafFilter={b:".buvt-filter", r:".rsync-filter", R:".rsync-filter"};
@@ -38,6 +37,8 @@ gThis.LeafFilter={b:".buvt-filter", r:".rsync-filter", R:".rsync-filter"};
   // Creating S_ and T_
 var KeyD=[
   "hl", 
+  "hlF", 
+  "dbHashUniquenessPerSM",
   "hash", 
   "allTr",
   "allDb",
@@ -47,33 +48,47 @@ var KeyD=[
   "changed",
   //"reusedName",
   //"reusedId",
+  "createdProt",
+  "deletedProt",
   "created",
   "deleted",
-  "M1T1",
-  //"M1T1Relation",
-  //"M1T1RelationCustom",
-  "STMatch1_02",
-  "STMatch1_12",
-  "STMatch1_20",
-  "STMatch1_21",
-  "STMatch1_22",
+  "1T1",
+  //"1T1Relation",
+  //"1T1RelationCustom",
+  // "STMatch1_02",
+  // "STMatch1_12",
+  // "STMatch1_20",
+  // "STMatch1_21",
+  // "STMatch1_22",
+  "STMatch2_02",
+  "STMatch2_12",
+  "STMatch2_20",
+  "STMatch2_21",
+  "STMatch2_22",
   "STMatch2",
   "dbTmp"]
 
-var KeyT2T=[
+
+var KeyT2TPre=[
+"link",
+"caseCollision",
+"reservedChar",
+"reservedCharF",
+"createdF",
+"deletedF",] 
+
+var KeyT2THash=[
 "changed",
 "created",
 "deleted",
-"createdF",
-"deletedF",
 "renamed",
 //"ancestor",
 //"renamedAdditional",
-"STMatch1_02",
-"STMatch1_12",
-"STMatch1_20",
-"STMatch1_21",
-"STMatch1_22",
+// "STMatch1_02",
+// "STMatch1_12",
+// "STMatch1_20",
+// "STMatch1_21",
+// "STMatch1_22",
 //"STMatch2_02",
 //"STMatch2_12",
 //"STMatch2_20",
@@ -86,11 +101,7 @@ var KeyT2T=[
 "moveOnTarget",
 "moveOnTargetNSetMTime",
 "categoryDelete",
-"categorySetMTime",
-"link",
-"caseCollision",
-"reservedChar",
-"reservedCharF"] 
+"categorySetMTime"] 
 
 class MyTextFile{
   constructor(fsF, stem){
@@ -101,10 +112,13 @@ class MyTextFile{
 var KeyParseNDump=[ "b", "r", "R"]
 
 
-var StemLoose=['rsyncTempFile', 'arg', 'emptyFolders', 'remoteFileLocally', 'tmp', 'hashCollisionKeep'];
+  // StemLoose: files that are written one at a time
+var StemLoose=['rsyncTempFile', 'arg', 'emptyFolders', 'remoteFileLocally', 'tmp', 'hashCollisionKeep', 'hashCollisionUnify', 'hashCollisionUnifyToChange'];
 // var StemHashMult=["hashMultSMConsistent", "hashMultSMNonConsistent"]
-// var StemSMMult=["smMultHashConsistent", "smMultHashNonConsistent"]
-var KeySingle=["hashMultSMConsistent", "hashMultSMNonConsistent", "smMultHashConsistent", "smMultHashNonConsistent", 'hsmRevert', 'hsmToChange', 'smToChange', 'smRevert', 'smReadOnly'];
+// var StemSMMult=["smMultHashConsistent", "collision1MToM"]
+
+  // KeySingle: files that are written one at a time, but still devided into "S_" and "T_" version
+var KeySingle=["hashMultSMNonConsistent", "collision1TM", "collisionMTM", "collision1MToM", "collision1T1_mult", "collisionMT1", 'hsmRevert', 'hsmToChange', 'smToChange', 'smReadOnly', 'notInDb']; //, 'smRevert', "hashMultSMConsistent", "smMultHashConsistent", 
 
 gThis.calcFs=function(fsF){
   gThis.PathS={};  gThis.PathT={}
@@ -113,10 +127,15 @@ gThis.calcFs=function(fsF){
     var stem='S_'+key, leaf=stem+'.txt', fsName=fsF+charF+leaf;    PathS[key]={fsName, leaf}
     var stem='T_'+key, leaf=stem+'.txt', fsName=fsF+charF+leaf;    PathT[key]={fsName, leaf}
   }
-  gThis.PathT2T={}
-  for(let i=0;i<KeyT2T.length;i++){
-    var key=KeyT2T[i], stem='T2T_'+key, leaf=stem+'.txt', fsName=fsF+charF+leaf;   //stem=leaf.split('.')[0]
-    PathT2T[key]={fsName, leaf}
+  gThis.PathT2TPre={}
+  for(let i=0;i<KeyT2TPre.length;i++){
+    var key=KeyT2TPre[i], stem='T2T_'+key, leaf=stem+'.txt', fsName=fsF+charF+leaf;   //stem=leaf.split('.')[0]
+    PathT2TPre[key]={fsName, leaf}
+  }
+  gThis.PathT2THash={}
+  for(let i=0;i<KeyT2THash.length;i++){
+    var key=KeyT2THash[i], stem='T2T_'+key, leaf=stem+'.txt', fsName=fsF+charF+leaf;   //stem=leaf.split('.')[0]
+    PathT2THash[key]={fsName, leaf}
   }
   gThis.PathParseNDump={}
   for(let i=0;i<KeyParseNDump.length;i++){
@@ -130,7 +149,7 @@ gThis.calcFs=function(fsF){
   // gThis.pathHashMultSMConsistent=new MyTextFile(fsF, 'hashMultSMConsistent');
   // gThis.pathHashMultSMNonConsistent=new MyTextFile(fsF, 'hashMultSMNonConsistent');
   // gThis.pathSMMultHashConsistent=new MyTextFile(fsF, 'smMultHashConsistent');
-  // gThis.pathSMMultHashNonConsistent=new MyTextFile(fsF, 'smMultHashNonConsistent');
+  // gThis.pathSMMultHashNonConsistent=new MyTextFile(fsF, 'collision1MToM');
   // gThis.pathHSMRevert=new MyTextFile(fsF, 'hsmRevert');
   // gThis.pathHSMToChange=new MyTextFile(fsF, 'hsmToChange');
   // gThis.pathSMToChange=new MyTextFile(fsF, 'smToChange');
